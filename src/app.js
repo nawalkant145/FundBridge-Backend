@@ -23,6 +23,7 @@ app.use(helmet());
 const DEFAULT_ORIGINS = [
   "http://localhost:5173",
   "http://localhost:3000",
+  "https://fundbridge-frontend.netlify.app",
   "https://expglofunds.netlify.app",
   "https://expglobusiness.com",
   "https://www.expglobusiness.com",
