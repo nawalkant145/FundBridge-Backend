@@ -17,7 +17,11 @@ const app = express();
 // ─── Security ──────────────────────────────────
 app.disable("x-powered-by");
 app.set("trust proxy", 1); // for accurate IPs behind Railway/Vercel proxy
-app.use(helmet());
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: "cross-origin" },
+  }),
+);
 
 // CORS
 const DEFAULT_ORIGINS = [
