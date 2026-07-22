@@ -44,7 +44,7 @@ app.use(
     origin: (origin, cb) => {
       // Allow requests with no origin (mobile apps, server-to-server, curl)
       if (!origin) return cb(null, true);
-      if (allOrigins.includes(origin)) return cb(null, true);
+      if (allOrigins.includes(origin) || /\.netlify\.app$/.test(origin) || /\.vercel\.app$/.test(origin)) return cb(null, true);
       // In dev, allow everything
       if (process.env.NODE_ENV !== "production") return cb(null, true);
       console.warn(`CORS blocked: ${origin}`);
